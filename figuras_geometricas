@@ -1,0 +1,142 @@
+#include <stdio.h>
+
+int main() {
+    int opcion;
+    double a, b, c, h, r, L, D, d, apotema;
+    double resultado_perimetro, resultado_area;
+
+    printf("Calculadora de Figuras Geometricas\n");
+    printf("1. Triangulo\n");
+    printf("2. Circulo\n");
+    printf("3. Cuadrado\n");
+    printf("4. Rectangulo\n");
+    printf("5. Pentagono\n");
+    printf("6. Rombo\n");
+    printf("7. Romboide\n");
+    printf("8. Trapecio\n");
+    printf("9. Hexagono\n");
+    printf("10. Poligono Regular (5 o mas lados)\n");
+    printf("Escoja una opcion: ");
+    scanf("%d", &opcion);
+
+    switch (opcion) {
+        case 1: // Triangulo
+            printf("Ingrese el lado a: ");
+            scanf("%lf", &a);
+            printf("Ingrese el lado b: ");
+            scanf("%lf", &b);
+            printf("Ingrese el lado c: ");
+            scanf("%lf", &c);
+            printf("Ingrese la altura (h) para el area (sobre la base b): ");
+            scanf("%lf", &h);
+            resultado_perimetro = a + b + c;
+            resultado_area = (b * h) / 2.0;
+            printf("Perimetro del Triangulo: %lf\n", resultado_perimetro);
+            printf("Area del Triangulo: %lf\n", resultado_area);
+            break;
+        case 2: // Circulo
+            printf("Ingrese el radio (r): ");
+            scanf("%lf", &r);
+            resultado_perimetro = 2 * 3.14* r;
+            resultado_area = 3.14 * r * r;
+            printf("Perimetro del Circulo: %lf\n", resultado_perimetro);
+            printf("Area del Circulo: %lf\n", resultado_area);
+            break;
+        case 3: // Cuadrado
+            printf("Ingrese el lado (L): ");
+            scanf("%lf", &L);
+            resultado_perimetro = 4 * L;
+            resultado_area = L * L;
+            printf("Perimetro del Cuadrado: %lf\n", resultado_perimetro);
+            printf("Area del Cuadrado: %lf\n", resultado_area);
+            break;
+        case 4: // Rectangulo
+            printf("Ingrese la base (b): ");
+            scanf("%lf", &b);
+            printf("Ingrese la altura (h): ");
+            scanf("%lf", &h);
+            resultado_perimetro = 2 * (b + h);
+            resultado_area = b * h;
+            printf("Perimetro del Rectangulo: %lf\n", resultado_perimetro);
+            printf("Area del Rectangulo: %lf\n", resultado_area);
+            break;
+        case 5: // Pentagono
+            printf("Ingrese el lado (L): ");
+            scanf("%lf", &L);
+            printf("Ingrese la apotema (a): ");
+            scanf("%lf", &apotema);
+            resultado_perimetro = 5 * L;
+            resultado_area = (resultado_perimetro * apotema) / 2.0;
+            printf("Perimetro del Pentagono: %lf\n", resultado_perimetro);
+            printf("Area del Pentagono: %lf\n", resultado_area);
+            break;
+        case 6: // Rombo
+            printf("Ingrese el lado (L): ");
+            scanf("%lf", &L);
+            printf("Ingrese la diagonal mayor (D): ");
+            scanf("%lf", &D);
+            printf("Ingrese la diagonal menor (d): ");
+            scanf("%lf", &d);
+            resultado_perimetro = 4 * L;
+            resultado_area = (D * d) / 2.0;
+            printf("Perimetro del Rombo: %lf\n", resultado_perimetro);
+            printf("Area del Rombo: %lf\n", resultado_area);
+            break;
+        case 7: // Romboide
+            printf("Ingrese el lado a: ");
+            scanf("%lf", &a);
+            printf("Ingrese el lado b (base): ");
+            scanf("%lf", &b);
+            printf("Ingrese la altura (h): ");
+            scanf("%lf", &h);
+            resultado_perimetro = 2 * (a + b);
+            resultado_area = b * h;
+            printf("Perimetro del Romboide: %lf\n", resultado_perimetro);
+            printf("Area del Romboide: %lf\n", resultado_area);
+            break;
+        case 8: // Trapecio
+            printf("Ingrese el lado a: ");
+            scanf("%lf", &a);
+            printf("Ingrese el lado b: ");
+            scanf("%lf", &b);
+            printf("Ingrese el lado c: ");
+            scanf("%lf", &c);
+            printf("Ingrese el lado B (base mayor): ");
+            scanf("%lf", &D);
+            printf("Ingrese la altura (h): ");
+            scanf("%lf", &h);
+            resultado_perimetro = a + b + c + D;
+            resultado_area = ((b + D) * h) / 2.0;
+            printf("Perimetro del Trapecio: %lf\n", resultado_perimetro);
+            printf("Area del Trapecio: %lf\n", resultado_area);
+            break;
+        case 9: // Hexagono
+            printf("Ingrese el lado (L): ");
+            scanf("%lf", &L);
+            printf("Ingrese la apotema (a): ");
+            scanf("%lf", &apotema);
+            resultado_perimetro = 6 * L;
+            resultado_area = (resultado_perimetro * apotema) / 2.0;
+            printf("Perimetro del Hexagono: %lf\n", resultado_perimetro);
+            printf("Area del Hexagono: %lf\n", resultado_area);
+            break;
+        case 10: // Poligono Regular (5 o mas lados)
+            int num_lados;
+            printf("Ingrese el numero de lados del poligono: ");
+            scanf("%d", &num_lados);
+            printf("Ingrese el lado (L): ");
+            scanf("%lf", &L);
+            printf("Ingrese la apotema (a): ");
+            scanf("%lf", &apotema);
+            resultado_perimetro = L * num_lados;
+            resultado_area = (resultado_perimetro * apotema) / 2.0;
+            printf("Perimetro del Poligono Regular: %lf\n", resultado_perimetro);
+            printf("Area del Poligono Regular: %lf\n", resultado_area);
+            break;
+        default:
+            printf("Opcion invalida. Por favor, ingrese una opcion del 1 al 10.\n");
+            break;
+    }
+
+    return 0;
+}
