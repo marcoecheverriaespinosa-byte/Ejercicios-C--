@@ -97,7 +97,7 @@ int main() {
                 printf("Opcion invalida\n");
         }
 
-    } while(opcion != 5);
+    } while(opcion != 4);
 
     return 0;
 }
