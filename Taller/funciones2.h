@@ -1,13 +1,12 @@
-#ifndef FUNCIONES_H
 #define FUNCIONES_H
 
 #define COMISION 0.05
 
 typedef struct{
-    char cedula[15];
+    char cedula[16];
     char nombre[50];
     int edad;
-    char telefono[15];
+    char telefono[16];
 }Cliente;
 
 typedef struct{
@@ -26,7 +25,7 @@ typedef struct{
 }Vendedor;
 
 typedef struct{
-    char cedulaCliente[15];
+    char cedulaCliente[16];
     int codigoVehiculo;
     int codigoVendedor;
     float valorVenta;
@@ -46,4 +45,3 @@ void mostrarVendedores();
 void registrarVenta();
 void mostrarVentas();
 
-#endif

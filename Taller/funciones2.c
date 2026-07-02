@@ -1,7 +1,107 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include "funciones2.h"
+
+static void leerCadenaNumerica(char *dest, size_t size, const char *prompt) {
+    char buffer[256];
+    unsigned long long valor;
+    char *endptr;
+
+    while (1) {
+        printf("%s", prompt);
+        if (!fgets(buffer, sizeof(buffer), stdin)) {
+            dest[0] = '\0';
+            return;
+        }
+
+        buffer[strcspn(buffer, "\r\n")] = '\0';
+
+        if (buffer[0] == '\0') {
+            printf("Debe ingresar un numero.\n");
+            continue;
+        }
+
+        if (strlen(buffer) >= size) {
+            printf("Numero demasiado largo. Maximo %zu digitos.\n", size - 1);
+            continue;
+        }
+
+        int soloDigitos = 1;
+        for (size_t i = 0; buffer[i] != '\0'; i++) {
+            if (!isdigit((unsigned char)buffer[i])) {
+                soloDigitos = 0;
+                break;
+            }
+        }
+
+        if (!soloDigitos) {
+            printf("Solo se permiten digitos positivos.\n");
+            continue;
+        }
+
+        valor = strtoull(buffer, &endptr, 10);
+        if (*endptr != '\0') {
+            printf("Entrada invalida.\n");
+            continue;
+        }
+
+        if (valor > 999999999999999ULL) {
+            printf("El numero debe estar entre 0 y 999999999999999.\n");
+            continue;
+        }
+
+        strcpy(dest, buffer);
+        break;
+    }
+}
+
+static int nombreValido(const char *nombre) {
+    if (nombre[0] == '\0') {
+        return 0;
+    }
+
+    for (size_t i = 0; nombre[i] != '\0'; i++) {
+        if (!isalpha((unsigned char)nombre[i]) && nombre[i] != ' ') {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+static void leerNombre(char *dest, size_t size, const char *prompt) {
+    char buffer[256];
+
+    while (1) {
+        printf("%s", prompt);
+        if (!fgets(buffer, sizeof(buffer), stdin)) {
+            dest[0] = '\0';
+            return;
+        }
+
+        buffer[strcspn(buffer, "\r\n")] = '\0';
+
+        if (buffer[0] == '\0') {
+            printf("Debe ingresar un nombre.\n");
+            continue;
+        }
+
+        if (strlen(buffer) >= size) {
+            printf("Nombre demasiado largo. Maximo %zu caracteres.\n", size - 1);
+            continue;
+        }
+
+        if (!nombreValido(buffer)) {
+            printf("Nombre invalido. Solo se permiten letras y espacios.\n");
+            continue;
+        }
+
+        strcpy(dest, buffer);
+        break;
+    }
+}
 
 void registrarCliente(){
 
@@ -10,8 +110,7 @@ void registrarCliente(){
     Cliente aux;
     int existe=0;
 
-    printf("Cedula: ");
-    scanf("%s", c.cedula);
+    leerCadenaNumerica(c.cedula, sizeof(c.cedula), "Cedula: ");
 
     f=fopen("clientes.dat","rb");
 
@@ -33,11 +132,26 @@ void registrarCliente(){
     printf("Nombre: ");
     scanf(" %[^\n]", c.nombre);
 
-    printf("Edad: ");
-    scanf("%d",&c.edad);
+    {
+        int ch;
+        while (1) {
+            printf("Edad: ");
+            if (scanf("%d", &c.edad) != 1) {
+                while ((ch = getchar()) != '\n' && ch != EOF);
+                printf("Edad invalida. Ingrese un numero entre 16 y 99.\n");
+                continue;
+            }
+            while ((ch = getchar()) != '\n' && ch != EOF);
 
-    printf("Telefono: ");
-    scanf("%s",c.telefono);
+            if (c.edad < 16 || c.edad > 99) {
+                printf("Edad invalida. Ingrese un numero entre 16 y 99.\n");
+                continue;
+            }
+            break;
+        }
+    }
+
+    leerCadenaNumerica(c.telefono, sizeof(c.telefono), "Telefono: ");
 
     f=fopen("clientes.dat","ab");
     fwrite(&c,sizeof(Cliente),1,f);
@@ -74,9 +188,15 @@ void registrarVehiculo(){
     Vehiculo v,aux;
     FILE *f;
     int existe=0;
+    int ch;
 
     printf("Codigo: ");
-    scanf("%d",&v.codigo);
+    if (scanf("%d", &v.codigo) != 1) {
+        while ((ch = getchar()) != '\n' && ch != EOF);
+        printf("Entrada invalida. Use solo numeros positivos.\n");
+        return;
+    }
+    while ((ch = getchar()) != '\n' && ch != EOF);
 
     f=fopen("vehiculos.dat","rb");
 
@@ -101,7 +221,7 @@ void registrarVehiculo(){
     printf("Modelo: ");
     scanf("%s",v.modelo);
 
-    printf("Anio: ");
+    printf("Año: ");
     scanf("%d",&v.anio);
 
     printf("Precio: ");
@@ -128,7 +248,7 @@ void mostrarVehiculos(){
     }
 
     printf("\n=====================================================================\n");
-    printf("COD\tMARCA\tMODELO\tANIO\tPRECIO\tDISPONIBLE\n");
+    printf("COD\tMARCA\tMODELO\tAÑO\tPRECIO\tDISPONIBLE\n");
     printf("=====================================================================\n");
 
     while(fread(&v,sizeof(Vehiculo),1,f)){
@@ -138,7 +258,7 @@ void mostrarVehiculos(){
         v.modelo,
         v.anio,
         v.precio,
-        v.disponible?"SI":"NO");
+        v.disponible ? "SI" : "No Disponible");
     }
 
     fclose(f);
@@ -146,48 +266,92 @@ void mostrarVehiculos(){
 
 void buscarVehiculo(){
 
-    int codigo;
+    int opcion;
     Vehiculo v;
-    int encontrado=0;
+    int encontrado = 0;
+    char texto[64];
+    int precioInicio;
 
-    printf("Codigo a buscar: ");
-    scanf("%d",&codigo);
+    printf("\nBuscar vehiculo por:\n");
+    printf("1. Marca\n");
+    printf("2. Modelo\n");
+    printf("3. Precio\n");
+    printf("Seleccione una opcion: ");
+    scanf("%d", &opcion);
+    while ((opcion < 1) || (opcion > 3)) {
+        printf("Opcion invalida. Seleccione 1, 2 o 3: ");
+        scanf("%d", &opcion);
+    }
 
-    FILE *f=fopen("vehiculos.dat","rb");
+    FILE *f = fopen("vehiculos.dat","rb");
 
-    if(f==NULL){
+    if(f == NULL){
         printf("Archivo inexistente\n");
         return;
     }
 
-    while(fread(&v,sizeof(Vehiculo),1,f)){
+    if(opcion == 1){
+        printf("Marca: ");
+        scanf(" %63[^\n]", texto);
+        printf("\nVehiculos con marca '%s':\n", texto);
 
-        if(v.codigo==codigo){
+        while(fread(&v,sizeof(Vehiculo),1,f)){
+            if(strcmp(v.marca, texto) == 0){
+                printf("Codigo: %d\tMarca: %s\tModelo: %s\tAño: %d\tPrecio: %.2f\tDisponibilidad: %s\n",
+                    v.codigo, v.marca, v.modelo, v.anio, v.precio,
+                    v.disponible ? "SI" : "No Disponible");
+                encontrado = 1;
+            }
+        }
+        
+    }
+    else if(opcion == 2){
+        printf("Modelo: ");
+        scanf(" %63[^\n]", texto);
+        printf("\nVehiculos con modelo '%s':\n", texto);
 
-            printf("\nVehiculo encontrado\n");
-            printf("Marca: %s\n",v.marca);
-            printf("Modelo: %s\n",v.modelo);
-            printf("Precio: %.2f\n",v.precio);
+        while(fread(&v,sizeof(Vehiculo),1,f)){
+            if(strcmp(v.modelo, texto) == 0){
+                printf("Codigo: %d\tMarca: %s\tModelo: %s\tAño: %d\tPrecio: %.2f\tDisponibilidad: %s\n",
+                    v.codigo, v.marca, v.modelo, v.anio, v.precio,
+                    v.disponible ? "SI" : "No Disponible");
+                encontrado = 1;
+            }
+        }
+    }
+    else {
+        printf("Ingrese precio inicial del rango: ");
+        scanf("%d", &precioInicio);
+        if(precioInicio < 0) precioInicio = 0;
+        float precioFin = precioInicio + 9999;
+        printf("\nVehiculos con precio entre %.2f y %.2f:\n", (float)precioInicio, precioFin);
 
-            encontrado=1;
-            break;
+        while(fread(&v,sizeof(Vehiculo),1,f)){
+            if(v.precio >= precioInicio && v.precio <= precioFin){
+                printf("Codigo: %d\tMarca: %s\tModelo: %s\tAño: %d\tPrecio: %.2f\tDisponibilidad: %s\n",
+                    v.codigo, v.marca, v.modelo, v.anio, v.precio,
+                    v.disponible ? "SI" : "No Disponible");
+                encontrado = 1;
+            }
         }
     }
 
     fclose(f);
 
-    if(!encontrado)
-        printf("No encontrado\n");
+    if(!encontrado){
+        printf("No se encontro ningun vehiculo para la busqueda seleccionada\n");
+    }
 }
 
 void registrarVendedor(){
 
     Vendedor v,aux;
     FILE *f;
-    int existe=0;
+    int existe=0, ch;
 
     printf("Codigo: ");
     scanf("%d",&v.codigo);
+    while ((ch = getchar()) != '\n' && ch != EOF);
 
     f=fopen("vendedores.dat","rb");
 
@@ -234,8 +398,20 @@ void mostrarVendedores(){
     printf("===========================================\n");
 
     while(fread(&v,sizeof(Vendedor),1,f)){
+        float totalComision = 0;
+        FILE *fv = fopen("ventas.dat", "rb");
+        if (fv != NULL) {
+            Venta venta;
+            while (fread(&venta, sizeof(Venta), 1, fv)) {
+                if (venta.codigoVendedor == v.codigo) {
+                    totalComision += venta.comision;
+                }
+            }
+            fclose(fv);
+        }
+
         printf("%d\t%s\t%.2f\n",
-        v.codigo,v.nombre,v.comisionTotal);
+        v.codigo, v.nombre, totalComision);
     }
 
     fclose(f);
@@ -245,8 +421,7 @@ void registrarVenta(){
 
     Venta venta;
 
-    printf("Cedula cliente: ");
-    scanf("%s",venta.cedulaCliente);
+    leerCadenaNumerica(venta.cedulaCliente, sizeof(venta.cedulaCliente), "Cedula cliente: ");
 
     printf("Codigo vehiculo: ");
     scanf("%d",&venta.codigoVehiculo);
@@ -256,6 +431,39 @@ void registrarVenta(){
 
     printf("Valor venta: ");
     scanf("%f",&venta.valorVenta);
+
+    {
+        FILE *fv = fopen("vehiculos.dat", "r+b");
+        Vehiculo veh;
+        int vehEncontrado = 0;
+        int disponibleAntes = 0;
+
+        if (fv != NULL) {
+            while (fread(&veh, sizeof(Vehiculo), 1, fv)) {
+                if (veh.codigo == venta.codigoVehiculo) {
+                    vehEncontrado = 1;
+                    if (veh.disponible) {
+                        disponibleAntes = 1;
+                        veh.disponible = 0;
+                        fseek(fv, -((long)sizeof(Vehiculo)), SEEK_CUR);
+                        fwrite(&veh, sizeof(Vehiculo), 1, fv);
+                    }
+                    break;
+                }
+            }
+            fclose(fv);
+        }
+
+        if (!vehEncontrado) {
+            printf("Vehiculo no existe\n");
+            return;
+        }
+
+        if (!disponibleAntes) {
+            printf("Vehiculo no disponible\n");
+            return;
+        }
+    }
 
     venta.comision=venta.valorVenta*COMISION;
 

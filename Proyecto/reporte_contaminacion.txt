@@ -1,0 +1,29 @@
+=========================================================
+   REPORTE INTEGRAL DE GESTIÓN Y PREDICCIÓN AMBIENTAL    
+=========================================================
+
+Zona: Zona Norte (Carcelen)
+---------------------------------------------------------
+Valores Actuales -> CO2: 420.0 | SO2: 20.0 | NO2: 18.0 | PM2.5: 12.0
+Prediccion 24h   -> CO2: 0.0 | SO2: 0.0 | NO2: 0.0 | PM2.5: 0.0
+
+Zona: Zona Centro (Centro Historico)
+---------------------------------------------------------
+Valores Actuales -> CO2: 435.0 | SO2: 25.0 | NO2: 22.0 | PM2.5: 15.0
+Prediccion 24h   -> CO2: 0.0 | SO2: 0.0 | NO2: 0.0 | PM2.5: 0.0
+
+Zona: Zona Sur (Quitumbe)
+---------------------------------------------------------
+Valores Actuales -> CO2: 450.0 | SO2: 30.0 | NO2: 26.0 | PM2.5: 18.0
+Prediccion 24h   -> CO2: 0.0 | SO2: 0.0 | NO2: 0.0 | PM2.5: 0.0
+
+Zona: Zona Belisario
+---------------------------------------------------------
+Valores Actuales -> CO2: 465.0 | SO2: 35.0 | NO2: 30.0 | PM2.5: 21.0
+Prediccion 24h   -> CO2: 0.2 | SO2: 0.0 | NO2: 0.0 | PM2.5: 0.0
+
+Zona: Zona Tumbaco
+---------------------------------------------------------
+Valores Actuales -> CO2: 480.0 | SO2: 40.0 | NO2: 34.0 | PM2.5: 24.0
+Prediccion 24h   -> CO2: 0.2 | SO2: 0.0 | NO2: 0.0 | PM2.5: 0.0
+
